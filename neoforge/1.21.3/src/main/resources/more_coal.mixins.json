@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.mcxhuang.more_coal.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

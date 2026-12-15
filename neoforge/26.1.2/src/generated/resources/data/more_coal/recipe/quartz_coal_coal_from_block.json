@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "more_coal:quartz_coal_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "more_coal:quartz_coal"
+  }
+}

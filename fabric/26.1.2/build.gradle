@@ -1,0 +1,36 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "1.17.21"
+    id 'maven-publish'
+}
+
+group = "com.mcxhuang.more_coal"
+version = "1.0.3"
+base {
+    archivesName = "more_coal-26.1.2"
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:26.1.2"
+    implementation "net.fabricmc:fabric-loader:0.20.1"
+    implementation "net.fabricmc.fabric-api:fabric-api:0.155.5+26.1.2"
+}
+
+processResources {
+    filesMatching('fabric.mod.json') {
+        expand "version": version
+    }
+}
+
+java {
+    withSourcesJar()
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaExec).configureEach {
+    if (name == 'runServer') {
+        systemProperty 'more_coal.selftest', project.findProperty('more_coal.selftest') ?: 'false'
+        args '--nogui'
+    }
+}

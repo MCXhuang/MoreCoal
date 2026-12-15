@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "more_coal:block/iron_coal_block"
+  }
+}

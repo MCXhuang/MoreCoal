@@ -1,0 +1,17 @@
+{
+  "values": [
+    "more_coal:flint_block",
+    "more_coal:nether_star_block",
+    "more_coal:flint_coal_block",
+    "more_coal:iron_coal_block",
+    "more_coal:copper_coal_block",
+    "more_coal:lapis_coal_block",
+    "more_coal:quartz_coal_block",
+    "more_coal:redstone_coal_block",
+    "more_coal:gold_coal_block",
+    "more_coal:emerald_coal_block",
+    "more_coal:diamond_coal_block",
+    "more_coal:netherite_coal_block",
+    "more_coal:nether_star_coal_block"
+  ]
+}

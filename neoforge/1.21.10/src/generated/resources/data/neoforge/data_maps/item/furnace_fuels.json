@@ -1,0 +1,70 @@
+{
+  "values": {
+    "more_coal:copper_coal": {
+      "burn_time": 2400
+    },
+    "more_coal:copper_coal_block": {
+      "burn_time": 24000
+    },
+    "more_coal:diamond_coal": {
+      "burn_time": 12800
+    },
+    "more_coal:diamond_coal_block": {
+      "burn_time": 128000
+    },
+    "more_coal:emerald_coal": {
+      "burn_time": 9600
+    },
+    "more_coal:emerald_coal_block": {
+      "burn_time": 96000
+    },
+    "more_coal:flint_coal": {
+      "burn_time": 2000
+    },
+    "more_coal:flint_coal_block": {
+      "burn_time": 20000
+    },
+    "more_coal:gold_coal": {
+      "burn_time": 4800
+    },
+    "more_coal:gold_coal_block": {
+      "burn_time": 48000
+    },
+    "more_coal:iron_coal": {
+      "burn_time": 2400
+    },
+    "more_coal:iron_coal_block": {
+      "burn_time": 24000
+    },
+    "more_coal:lapis_coal": {
+      "burn_time": 2400
+    },
+    "more_coal:lapis_coal_block": {
+      "burn_time": 24000
+    },
+    "more_coal:nether_star_coal": {
+      "burn_time": 51200
+    },
+    "more_coal:nether_star_coal_block": {
+      "burn_time": 512000
+    },
+    "more_coal:netherite_coal": {
+      "burn_time": 25600
+    },
+    "more_coal:netherite_coal_block": {
+      "burn_time": 256000
+    },
+    "more_coal:quartz_coal": {
+      "burn_time": 2400
+    },
+    "more_coal:quartz_coal_block": {
+      "burn_time": 24000
+    },
+    "more_coal:redstone_coal": {
+      "burn_time": 3200
+    },
+    "more_coal:redstone_coal_block": {
+      "burn_time": 32000
+    }
+  }
+}

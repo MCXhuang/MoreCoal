@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "more_coal:block/flint_block"
+    }
+  }
+}

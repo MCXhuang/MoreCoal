@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_netherite_coal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "more_coal:netherite_coal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "more_coal:netherite_coal_block_from_coal"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_netherite_coal"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "more_coal:netherite_coal_block_from_coal"
+    ]
+  }
+}

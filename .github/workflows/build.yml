@@ -1,0 +1,81 @@
+name: Build all versions
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.id }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { id: fabric-1.18.2, dir: fabric/1.18.2, toolchain: '17', runtime: '21' }
+          - { id: fabric-1.19.2, dir: fabric/1.19.2, toolchain: '17', runtime: '21' }
+          - { id: fabric-1.20.1, dir: fabric/1.20.1, toolchain: '17', runtime: '21' }
+          - { id: fabric-1.21.1, dir: fabric/1.21.1, toolchain: '21', runtime: '21' }
+          - { id: fabric-1.21.11, dir: fabric/1.21.11, toolchain: '21', runtime: '21' }
+          - { id: fabric-26.1.2, dir: fabric/26.1.2, toolchain: '25', runtime: '25' }
+          - { id: neoforge-1.21, dir: neoforge/1.21, toolchain: '21', runtime: '21' }
+          - { id: neoforge-1.21.1, dir: neoforge/1.21.1, toolchain: '21', runtime: '21' }
+          - { id: neoforge-1.21.2, dir: neoforge/1.21.2, toolchain: '21', runtime: '21' }
+          - { id: neoforge-1.21.3, dir: neoforge/1.21.3, toolchain: '21', runtime: '21' }
+          - { id: neoforge-1.21.4, dir: neoforge/1.21.4, toolchain: '21', runtime: '21' }
+          - { id: neoforge-1.21.5, dir: neoforge/1.21.5, toolchain: '21', runtime: '21' }
+          - { id: neoforge-1.21.6, dir: neoforge/1.21.6, toolchain: '21', runtime: '21' }
+          - { id: neoforge-1.21.7, dir: neoforge/1.21.7, toolchain: '21', runtime: '21' }
+          - { id: neoforge-1.21.8, dir: neoforge/1.21.8, toolchain: '21', runtime: '21' }
+          - { id: neoforge-1.21.9, dir: neoforge/1.21.9, toolchain: '21', runtime: '21' }
+          - { id: neoforge-1.21.10, dir: neoforge/1.21.10, toolchain: '21', runtime: '21' }
+          - { id: neoforge-1.21.11, dir: neoforge/1.21.11, toolchain: '21', runtime: '21' }
+          - { id: neoforge-26.1.2, dir: neoforge/26.1.2, toolchain: '25', runtime: '25' }
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up toolchain JDK
+        if: matrix.toolchain != matrix.runtime
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.toolchain }}
+
+      - name: Remember toolchain JDK
+        if: matrix.toolchain != matrix.runtime
+        run: echo "TOOLCHAIN_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+
+      - name: Set up Gradle runtime JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.runtime }}
+
+      - name: Build
+        working-directory: ${{ matrix.dir }}
+        run: |
+          chmod +x gradlew
+          if [ "${{ matrix.toolchain }}" != "${{ matrix.runtime }}" ]; then
+            ./gradlew build --no-daemon "-Porg.gradle.java.installations.paths=$TOOLCHAIN_HOME"
+          else
+            ./gradlew build --no-daemon
+          fi
+
+      - name: Collect mod JAR
+        run: |
+          mkdir -p dist
+          cp "${{ matrix.dir }}"/build/libs/more_coal-*.jar dist/
+          rm -f dist/*-sources.jar
+
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.id }}
+          path: dist/*.jar
+          if-no-files-found: error

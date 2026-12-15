@@ -1,0 +1,2 @@
+# Generated JSON files always use LF
+**/src/generated/**/*.json text eol=lf

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "more_coal",
+  "version": "${version}",
+  "name": "More Coal",
+  "description": "Provide more coal",
+  "authors": ["MCXhuang"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.mcxhuang.more_coal.MoreCoal"]
+  },
+  "mixins": ["more_coal.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.18.2",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
