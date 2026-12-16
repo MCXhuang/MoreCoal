@@ -14,6 +14,8 @@ import net.minecraft.world.item.enchantment.Enchantments;
 public class TorchFireHandler {
     public static void register() {
         ServerLivingEntityEvents.AFTER_DAMAGE.register(TorchFireHandler::onAfterDamage);
+        // AFTER_DAMAGE 在致命伤害或被击杀时不会触发；ALLOW_DEATH 在 death/drop 之前触发。
+        ServerLivingEntityEvents.ALLOW_DEATH.register(TorchFireHandler::onAllowDeath);
     }
 
     private static void onAfterDamage(LivingEntity entity, DamageSource source,
@@ -21,6 +23,17 @@ public class TorchFireHandler {
         if (blocked || damageTaken <= 0.0F) {
             return;
         }
+        igniteFromTorch(entity, source);
+    }
+
+    private static boolean onAllowDeath(LivingEntity entity, DamageSource source, float damageAmount) {
+        if (damageAmount > 0.0F) {
+            igniteFromTorch(entity, source);
+        }
+        return true;
+    }
+
+    private static void igniteFromTorch(LivingEntity entity, DamageSource source) {
         if (!source.isDirect()) {
             return;
         }

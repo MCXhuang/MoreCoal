@@ -13,6 +13,17 @@ public final class TorchFireHandler {
     }
 
     public static void onHurt(LivingEntity entity, DamageSource source) {
+        igniteFromTorch(entity, source);
+    }
+
+    /**
+     * 在 LivingEntity#die 的 HEAD 调用，保证致命一击在死亡掉落结算前已经着火。
+     */
+    public static void onDeath(LivingEntity entity, DamageSource source) {
+        igniteFromTorch(entity, source);
+    }
+
+    private static void igniteFromTorch(LivingEntity entity, DamageSource source) {
         if (!(entity.level instanceof ServerLevel)) {
             return;
         }
@@ -33,5 +44,7 @@ public final class TorchFireHandler {
             entity.setRemainingFireTicks(ticks);
         }
         entity.setTicksFrozen(0);
+        // 致命一击时 die 会立即结算战利品表，这里同步共享标记，避免掉落仍按未着火处理。
+        entity.setSharedFlagOnFire(true);
     }
 }

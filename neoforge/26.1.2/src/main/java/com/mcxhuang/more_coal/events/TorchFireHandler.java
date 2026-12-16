@@ -14,7 +14,9 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 public class TorchFireHandler {
 
     @SubscribeEvent
-    public void onLivingDamagePost(LivingDamageEvent.Post event) {
+    public void onLivingDamagePre(LivingDamageEvent.Pre event) {
+        // 26.1.2 的 LivingDamageEvent.Post 已移到死亡与战利品结算之后。
+        // 这里改用 actuallyHurt 内、扣血与死亡之前的 Pre，保证致命一击也能烤熟掉落物。
         // 与火焰附加的 damage_source_properties is_direct 条件一致
         if (!event.getSource().isDirect()) {
             return;
@@ -26,7 +28,7 @@ public class TorchFireHandler {
             return;
         }
         // 与火焰附加一致：攻击被盾牌完全挡住时不触发（此时 hurtServer 返回 false）
-        if (event.getBlockedDamage() > 0.0F && event.getHealthDamage() <= 0.0F) {
+        if (event.getContainer().getBlockedDamage() > 0.0F && event.getNewDamage() <= 0.0F) {
             return;
         }
         ItemStack weapon = attacker.getWeaponItem();

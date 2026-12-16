@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.mcxhuang.more_coal"
-version = "1.0.3"
+version = "1.1.0"
 base {
     archivesName = "more_coal-26.1.2"
 }

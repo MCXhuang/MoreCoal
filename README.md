@@ -4,7 +4,7 @@ More Coal 是一个 Minecraft 模组，新增多种煤炭与煤炭块，并提�
 由DeepSeek V4.1 flash 1214辅助生成
 
 - 模组 ID：`more_coal`
-- 当前模组版本：`1.0.3`
+- 当前模组版本：`1.1.0`
 - 作者：MCXhuang
 - 许可证：MIT（见 `LICENSE`）
 
@@ -79,8 +79,8 @@ gradlew.bat build
 
 构建产物在 `build/libs/`：
 
-- `more_coal-<mc>-1.0.3.jar`：可安装的模组文件；
-- `more_coal-<mc>-1.0.3-sources.jar`：源码包，不能作为模组加载。
+- `more_coal-<mc>-1.1.0.jar`：可安装的模组文件；
+- `more_coal-<mc>-1.1.0-sources.jar`：源码包，不能作为模组加载。
 
 Fabric 版本需要安装 Fabric Loader 和对应版本的 Fabric API；NeoForge 版本需要安装对应版本的 NeoForge。把上面的可加载 JAR 放入对应游戏的 `mods/` 目录即可。
 
@@ -108,7 +108,6 @@ Fabric 工程没有 `src/generated`，资源位于 `src/main/resources/`。
 
 - 没有在真实客户端中自动测试创造模式标签、模型、Tooltip、火把右键放置、火焰命中、铁砧修复等交互。
 - Fabric 版本没有移植原 NeoForge MDK 示例的 `Config`、`more_coal-common.toml` 和配置屏幕。
-- Fabric 1.21.1、1.21.11、26.1.2 使用 Fabric 的 `AFTER_DAMAGE` 事件；致命一击时的火焰效果与旧版 Mixin 实现、NeoForge 实现可能存在差异。
 - Fabric 1.18.2–1.21.1 在注册超过 32767 tick 的燃料时会输出 Fabric API 警告；高值燃料没有做长时烧制自动验证。
 - 各版本是独立工程，不是共享源码的一体化多加载器构建；新功能需要同步到对应版本目录。
 
